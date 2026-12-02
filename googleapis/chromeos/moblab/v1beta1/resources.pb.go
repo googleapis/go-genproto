@@ -1357,7 +1357,10 @@ type Session struct {
 	// Optional. The type of the test.
 	Type Session_Type `protobuf:"varint,13,opt,name=type,proto3,enum=google.chromeos.moblab.v1beta1.Session_Type" json:"type,omitempty"`
 	// Optional. The display name of the test (e.g. dummy_suite, dummy_testplan).
-	DisplayName   string `protobuf:"bytes,14,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	DisplayName string `protobuf:"bytes,14,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	// Optional. The maximum number of times to retry the test on infrastructure
+	// or provisioning errors. Valid range: [0, 3]. Defaults to 0 (no retries).
+	MaxRetries    int32 `protobuf:"varint,17,opt,name=max_retries,json=maxRetries,proto3" json:"max_retries,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1511,6 +1514,13 @@ func (x *Session) GetDisplayName() string {
 		return x.DisplayName
 	}
 	return ""
+}
+
+func (x *Session) GetMaxRetries() int32 {
+	if x != nil {
+		return x.MaxRetries
+	}
+	return 0
 }
 
 type isSession_Test interface {
@@ -2934,7 +2944,7 @@ const file_google_chromeos_moblab_v1beta1_resources_proto_rawDesc = "" +
 	"\x0eINTERNAL_ERROR\x10\x06\x12\v\n" +
 	"\aTIMEOUT\x10\a\x12\r\n" +
 	"\tCANCELLED\x10\b\x12\v\n" +
-	"\aEXPIRED\x10\t\"\xb1\v\n" +
+	"\aEXPIRED\x10\t\"\xd8\v\n" +
 	"\aSession\x12\x18\n" +
 	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\bR\x04name\x12!\n" +
 	"\tsatlab_id\x18\x02 \x01(\tB\x04\xe2A\x01\x01R\bsatlabId\x12^\n" +
@@ -2958,7 +2968,9 @@ const file_google_chromeos_moblab_v1beta1_resources_proto_rawDesc = "" +
 	"\x15resultdb_work_unit_id\x18\x0f \x01(\tB\x04\xe2A\x01\x01R\x12resultdbWorkUnitId\x12J\n" +
 	"\x1fresultdb_work_unit_update_token\x18\x10 \x01(\tB\x04\xe2A\x01\x04R\x1bresultdbWorkUnitUpdateToken\x12F\n" +
 	"\x04type\x18\r \x01(\x0e2,.google.chromeos.moblab.v1beta1.Session.TypeB\x04\xe2A\x01\x01R\x04type\x12'\n" +
-	"\fdisplay_name\x18\x0e \x01(\tB\x04\xe2A\x01\x01R\vdisplayName\x1a=\n" +
+	"\fdisplay_name\x18\x0e \x01(\tB\x04\xe2A\x01\x01R\vdisplayName\x12%\n" +
+	"\vmax_retries\x18\x11 \x01(\x05B\x04\xe2A\x01\x01R\n" +
+	"maxRetries\x1a=\n" +
 	"\x0fDimensionsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"[\n" +
