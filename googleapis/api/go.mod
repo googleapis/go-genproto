@@ -3,7 +3,7 @@ module google.golang.org/genproto/googleapis/api
 go 1.26.0
 
 require (
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006
 	google.golang.org/grpc v1.84.0
 	google.golang.org/protobuf v1.36.12
 )
